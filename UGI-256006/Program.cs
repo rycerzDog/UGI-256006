@@ -1,41 +1,34 @@
 ﻿using System;
 
-namespace Task08_3
+namespace Task08_4
 {
     class Program
     {
         static void Main()
         {
-            Console.Write("Введите количество чисел n: ");
-            int n = int.Parse(Console.ReadLine());
+            Console.Write("Введите натуральное число (все цифры различны): ");
+            long num = long.Parse(Console.ReadLine());
 
-            Console.Write("Число 1: ");
-            int prev = int.Parse(Console.ReadLine());
-            int count = 1;
-            int maxCount = 1;
+            int pos = 0;
+            long maxDigit = -1;
+            int maxPos = 0;
 
-            for (int i = 2; i <= n; i++)
+            while (num > 0)
             {
-                Console.Write("Число " + i + ": ");
-                int current = int.Parse(Console.ReadLine());
+                long digit = num % 10;
+                pos++;
 
-                if (current == prev)
+                if (digit > maxDigit)
                 {
-                    count++;
-                }
-                else
-                {
-                    count = 1;
-                    prev = current;
+                    maxDigit = digit;
+                    maxPos = pos;
                 }
 
-                if (count > maxCount)
-                {
-                    maxCount = count;
-                }
+                num /= 10;
             }
 
-            Console.WriteLine("Максимальное количество подряд идущих одинаковых чисел: " + maxCount);
+            Console.WriteLine("Максимальная цифра: " + maxDigit);
+            Console.WriteLine("Порядковый номер справа налево: " + maxPos);
             Console.ReadLine();
         }
     }
