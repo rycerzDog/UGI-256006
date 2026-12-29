@@ -1,34 +1,43 @@
 ﻿using System;
 
-namespace Task08_4
+namespace Task08_5
 {
     class Program
     {
         static void Main()
         {
-            Console.Write("Введите натуральное число (все цифры различны): ");
+            Console.Write("Введите число: ");
             long num = long.Parse(Console.ReadLine());
 
-            int pos = 0;
-            long maxDigit = -1;
-            int maxPos = 0;
-
-            while (num > 0)
+            if (num <= 0)
             {
-                long digit = num % 10;
-                pos++;
+                Console.WriteLine("Число не является факториалом.");
+            }
+            else if (num == 1)
+            {
+                Console.WriteLine("Это факториал числа 0 или 1 (0! = 1 и 1! = 1).");
+            }
+            else
+            {
+                long fact = 1;
+                int n = 1;
 
-                if (digit > maxDigit)
+                while (fact < num && n < 20)
                 {
-                    maxDigit = digit;
-                    maxPos = pos;
+                    n++;
+                    fact *= n;
                 }
 
-                num /= 10;
+                if (fact == num)
+                {
+                    Console.WriteLine("Число " + num + " является факториалом числа n = " + n);
+                }
+                else
+                {
+                    Console.WriteLine("Число не является факториалом.");
+                }
             }
 
-            Console.WriteLine("Максимальная цифра: " + maxDigit);
-            Console.WriteLine("Порядковый номер справа налево: " + maxPos);
             Console.ReadLine();
         }
     }
