@@ -1,32 +1,41 @@
 ﻿using System;
 
-namespace Task08_2
+namespace Task08_3
 {
     class Program
     {
         static void Main()
         {
-            Console.Write("Введите количество студентов в каждой группе (k): ");
-            int k = int.Parse(Console.ReadLine());
+            Console.Write("Введите количество чисел n: ");
+            int n = int.Parse(Console.ReadLine());
 
-            double sum1 = 0;
-            Console.WriteLine("Возраст студентов первой группы:");
-            for (int i = 1; i <= k; i++)
+            Console.Write("Число 1: ");
+            int prev = int.Parse(Console.ReadLine());
+            int count = 1;
+            int maxCount = 1;
+
+            for (int i = 2; i <= n; i++)
             {
-                Console.Write("Студент " + i + ": ");
-                sum1 += double.Parse(Console.ReadLine());
+                Console.Write("Число " + i + ": ");
+                int current = int.Parse(Console.ReadLine());
+
+                if (current == prev)
+                {
+                    count++;
+                }
+                else
+                {
+                    count = 1;
+                    prev = current;
+                }
+
+                if (count > maxCount)
+                {
+                    maxCount = count;
+                }
             }
 
-            double sum2 = 0;
-            Console.WriteLine("Возраст студентов второй группы:");
-            for (int i = 1; i <= k; i++)
-            {
-                Console.Write("Студент " + i + ": ");
-                sum2 += double.Parse(Console.ReadLine());
-            }
-
-            Console.WriteLine("Средний возраст первой группы: {0:F2}", sum1 / k);
-            Console.WriteLine("Средний возраст второй группы: {0:F2}", sum2 / k);
+            Console.WriteLine("Максимальное количество подряд идущих одинаковых чисел: " + maxCount);
             Console.ReadLine();
         }
     }
