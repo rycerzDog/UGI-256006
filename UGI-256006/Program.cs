@@ -1,43 +1,33 @@
 ﻿using System;
 
-namespace Task08_5
+namespace Task08_6
 {
     class Program
     {
         static void Main()
         {
-            Console.Write("Введите число: ");
-            long num = long.Parse(Console.ReadLine());
+            int count = 0;
 
-            if (num <= 0)
+            for (int i = 100; i <= 999; i++)
             {
-                Console.WriteLine("Число не является факториалом.");
-            }
-            else if (num == 1)
-            {
-                Console.WriteLine("Это факториал числа 0 или 1 (0! = 1 и 1! = 1).");
-            }
-            else
-            {
-                long fact = 1;
-                int n = 1;
+                int a = i / 100;
+                int b = (i / 10) % 10;
+                int c = i % 10;
 
-                while (fact < num && n < 20)
+                if (a != b && a != c && b != c)
                 {
-                    n++;
-                    fact *= n;
-                }
+                    Console.Write(i + " ");
+                    count++;
 
-                if (fact == num)
-                {
-                    Console.WriteLine("Число " + num + " является факториалом числа n = " + n);
-                }
-                else
-                {
-                    Console.WriteLine("Число не является факториалом.");
+                    if (count % 15 == 0)
+                    {
+                        Console.WriteLine();
+                    }
                 }
             }
 
+            Console.WriteLine();
+            Console.WriteLine("Всего чисел: " + count);
             Console.ReadLine();
         }
     }
