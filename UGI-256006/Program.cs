@@ -1,23 +1,23 @@
 ﻿using System;
 
-namespace Task07_1
+namespace Task07_2
 {
     class Program
     {
-        static bool CheckNumbers(int m, int n)
+        static bool IsInArea(double x, double y)
         {
-            return m > 10 && n > 10;
+            return x >= -1 && x <= 1.5 && y >= -0.5 && y <= 2;
         }
 
         static void Main(string[] args)
         {
-            Console.Write("Введите число m: ");
-            int m = int.Parse(Console.ReadLine());
-            Console.Write("Введите число n: ");
-            int n = int.Parse(Console.ReadLine());
+            Console.Write("Введите координату x: ");
+            double x = double.Parse(Console.ReadLine());
+            Console.Write("Введите координату y: ");
+            double y = double.Parse(Console.ReadLine());
 
-            bool result = CheckNumbers(m, n);
-            Console.WriteLine("Каждое из чисел больше 10: " + result);
+            bool result = IsInArea(x, y);
+            Console.WriteLine("Точка принадлежит области: " + result);
 
             Console.ReadLine();
         }
